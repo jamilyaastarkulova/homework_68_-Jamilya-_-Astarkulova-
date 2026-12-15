@@ -92,7 +92,7 @@ class ArticleDeleteView(PermissionRequiredMixin, DeleteView):
     permission_required = 'webapp.delete_article'
 
 
-class TestView(View):
+class LikeView(View):
     def get(self, request, *args, **kwargs):
         if request.user.is_authenticated == True:
             print(args)
