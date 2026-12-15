@@ -24,9 +24,10 @@
                             <a role="button"
                                href="{% url 'webapp:article_delete' article.pk %}"
                                class="btn-solid theme-danger">Удалить</a>
-                            <a href="{% url 'like_article' article.pk %}" class="button_press" data-count-id="article-likes-{{ article.pk }}">Лайк</a>
-                            <span id="article-likes-{{ article.pk }}">{{ article.likes.count }}</span>
+
                             {% endif %}
+                            <a href="{% url 'webapp:like_article' article.pk %}" class="button_press" data-count-id="article-likes-{{ article.pk }}">Лайк</a>
+                            <span id="article-likes-{{ article.pk }}">{{ article.likes.count }}</span>
                         </div>
                     </div>
                 </div>

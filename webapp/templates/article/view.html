@@ -49,9 +49,10 @@
                         <a role="button"
                            href="{% url 'webapp:comment_delete' comment.pk %}"
                            class="btn-solid theme-danger">Удалить</a>
-                        <a href="{% url 'like_comment' comment.pk %}" class="button_press" data-count-id="comment-likes-{{ comment.pk }}">Лайк</a>
-                        <span id="comment-likes-{{ comment.pk }}">{{ comment.likes.count }}</span>
+
                         {% endif %}
+                        <a href="{% url 'webapp:like_comment' comment.pk %}" class="button_press" data-count-id="comment-likes-{{ comment.pk }}">Лайк</a>
+                        <span id="comment-likes-{{ comment.pk }}">{{ comment.likes.count }}</span>
                     </div>
                 </div>
             </div>
