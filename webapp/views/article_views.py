@@ -94,17 +94,13 @@ class ArticleDeleteView(PermissionRequiredMixin, DeleteView):
 
 class LikeView(View):
     def get(self, request, *args, **kwargs):
-        if request.user.is_authenticated == True:
-            print(args)
-            print(kwargs)
-            print(self.request.user)
-            article = get_object_or_404(Article, pk=self.kwargs.get('pk'))
-            if request.user in article.likes.all():
-                article.likes.remove(request.user)
-                liked = False
-            else:
-                article.likes.add(request.user)
-                liked = True
-            return JsonResponse({"count": article.likes.count(), "liked": liked})
-        else:
+        if not request.user.is_authenticated:
             return JsonResponse({"error": "Forbidden"}, status=403)
+        article = get_object_or_404(Article, pk=kwargs.get("pk"))
+        if request.user in article.likes.all():
+            article.likes.remove(request.user)
+            liked = False
+        else:
+            article.likes.add(request.user)
+            liked = True
+        return JsonResponse({"count": article.likes.count(), "liked": liked,})
