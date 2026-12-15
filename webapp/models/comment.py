@@ -5,6 +5,7 @@ from django.db import models
 class Comment(models.Model):
     article = models.ForeignKey('webapp.Article', related_name='comments', on_delete=models.CASCADE,
                                 verbose_name='Статья')
+    likes = models.ManyToManyField(get_user_model(), related_name='liked_comments', blank=True, verbose_name='Лайки')
     text = models.TextField(max_length=600, verbose_name='Комментарий')
     author = models.ForeignKey(get_user_model(), related_name='comments', on_delete=models.CASCADE,verbose_name='Автор')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")

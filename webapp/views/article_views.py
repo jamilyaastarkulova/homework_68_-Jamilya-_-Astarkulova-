@@ -92,7 +92,7 @@ class ArticleDeleteView(PermissionRequiredMixin, DeleteView):
     permission_required = 'webapp.delete_article'
 
 
-class LikeView(View):
+class ArticleLikeView(View):
     def get(self, request, *args, **kwargs):
         if not request.user.is_authenticated:
             return JsonResponse({"error": "Forbidden"}, status=403)
