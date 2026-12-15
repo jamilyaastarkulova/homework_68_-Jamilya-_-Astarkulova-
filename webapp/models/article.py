@@ -7,6 +7,7 @@ class Article(models.Model):
     title = models.CharField(max_length=50, null=False, blank=False, verbose_name="Заголовок")
     content = models.TextField(max_length=5000, validators=[MinLengthValidator(20)], null=False, blank=False,
                                verbose_name="Контент")
+    likes = models.ManyToManyField(get_user_model(), related_name='liked_articles', blank=True, verbose_name='Лайки')
     status = models.ForeignKey('webapp.Status', related_name='articles', blank=True, null=True, on_delete=models.CASCADE,
                                verbose_name='Статус')
     author = models.ForeignKey(get_user_model(), related_name='articles', on_delete=models.CASCADE,verbose_name='Автор')
